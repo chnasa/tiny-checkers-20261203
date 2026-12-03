@@ -32,7 +32,7 @@ def V(b,s):
  v=0;n=0
  for i,p in enumerate(b):
   if p:
-   n+=1;v+=(100 if abs(p)==1 else 130)*(1 if p>0 else-1)
+   n+=1;v+=(100 if abs(p)==1 else 200)*(1 if p>0 else-1)
    if abs(p)==1:v+=(i//4 if p>0 else i//4-7)*6
    if abs(p)==2:v+=(int(Y[i])*4)*(1 if p>0 else-1)
  return v*s*5//4 if n<=8 else v*s
