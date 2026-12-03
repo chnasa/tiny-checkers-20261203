@@ -7,6 +7,7 @@ for i in range(32):
   a=r+d[0];e=c+d[1]
   N[i,d]=a*4+(e-a%2)//2 if 0<=a<8 and 0<=e<8 and(a+e)%2==0 else-1
 D=((1,1),(1,-1),(-1,1),(-1,-1))
+Y="00001110022112200221122001110000"
 def J(b,i,p,s,P,C,O):
  f=0
  for d in D if abs(p)==2 else((s,1),(s,-1)):
@@ -32,7 +33,8 @@ def V(b,s):
  for i,p in enumerate(b):
   if p:
    n+=1;v+=(100 if abs(p)==1 else 200)*(1 if p>0 else-1)
-   if abs(p)==1:v+=i//4*6 if p>0 else(7-i//4)*6
+   if abs(p)==1:v+=(i//4 if p>0 else i//4-7)*6
+   if abs(p)==2:v+=(int(Y[i])*4)*(1 if p>0 else-1)
  return v*s*5//4 if n<=8 else v*s
 T={};C=[0];B=24000
 def A(b,s,d,a,e):
