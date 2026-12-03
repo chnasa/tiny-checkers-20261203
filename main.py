@@ -36,14 +36,14 @@ def V(b,s):
    if abs(p)==1:v+=(i//4 if p>0 else i//4-7)*6
    if abs(p)==2:v+=(int(Y[i])*4)*(1 if p>0 else-1)
  return v*s*5//4 if n<=8 else v*s
-T={};C=[0]
+T={};C=[0];B=24000
 def A(b,s,d,a,e):
  C[0]+=1
- if C[0]>24000:raise Exception
+ if C[0]>B:raise Exception
  k=(tuple(b),s)
- z=None;mm=None
+ z=None
  if k in T:
-  z,dd,f,mm=T[k]
+  z,dd,f=T[k]
   if dd>=d:
    if f==0:return z
    if f==1 and z>=e:return z
@@ -51,13 +51,13 @@ def A(b,s,d,a,e):
  if d<=0:
   v=V(b,s)
   if v>=e:return v
-  a=max(a,v);w=v;m=[x for x in G(b,s)if x[1]]
+  a=max(a,v);m=[x for x in G(b,s)if x[1]]
   if not m:return v
  else:
   m=G(b,s)
   if not m:return-99999
-  v=-99999;w=m[0]
-  if len(m)>1:m.sort(key=lambda x:(x[0]!=mm,-sum(abs(q)for j,q in x[1]),-(x[0][-1]//4==7 if s>0 else x[0][-1]//4==0)))
+  v=-99999
+  m.sort(key=lambda x:-sum(abs(q)for j,q in x[1]))
   o=a
   for x in m:
    P=x[0];p=b[P[0]];b[P[0]]=0
@@ -67,15 +67,14 @@ def A(b,s,d,a,e):
    b[P[-1]]=0
    for j,q in x[1]:b[j]=q
    b[P[0]]=p
-   if r>v:v=r;w=x
+   if r>v:v=r
    if v>a:a=v
    if a>=e:break
-  T[k]=(v,d,1 if v>=e else-1 if v<=o else 0,w)
+  T[k]=(v,d,1 if v>=e else-1 if v<=o else 0)
   return v
- v=w
- if len(m)>1:m.sort(key=lambda x:(x[0]!=mm,-sum(abs(q)for j,q in x[1]),-(x[0][-1]//4==7 if s>0 else x[0][-1]//4==0)))
+ v=-99999
+ m.sort(key=lambda x:-sum(abs(q)for j,q in x[1]))
  for x in m:
-  if w+100*sum(abs(q)for j,q in x[1])+150<a:continue
   P=x[0];p=b[P[0]];b[P[0]]=0
   for j,q in x[1]:b[j]=0
   b[P[-1]]=2*s if abs(p)==1 and(P[-1]//4==7 if s>0 else P[-1]//4==0)else p
@@ -90,9 +89,8 @@ def A(b,s,d,a,e):
 def R(b,s):
  m=G(b,s)
  if len(m)<2:return m[0]
- z=m[0];n=sum(1 for p in b if p)
- for d in range(1,9 if n>10 else 14):
-  C[0]=0
+ z=m[0];C[0]=0
+ for d in range(1,14):
   try:
    w=[];a=-10**9
    for x in m:
