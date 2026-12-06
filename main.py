@@ -8,6 +8,12 @@ for i in range(32):
   N[i,d]=a*4+(e-a%2)//2 if 0<=a<8 and 0<=e<8 and(a+e)%2==0 else-1
 D=((1,1),(1,-1),(-1,1),(-1,-1))
 Y="00001110022112200221122001110000"
+W=[[0]*32 for _ in range(5)]
+for i in range(32):
+ W[3][i]=100+i//4*6
+ W[1][i]=-100+(i//4-7)*6
+ W[4][i]=200+int(Y[i])*4
+ W[0][i]=-200-int(Y[i])*4
 def J(b,i,p,s,P,C,O):
  f=0
  for d in D if abs(p)==2 else((s,1),(s,-1)):
@@ -32,18 +38,16 @@ def V(b,s):
  v=0;n=0
  for i,p in enumerate(b):
   if p:
-   n+=1;v+=(100 if abs(p)==1 else 200)*(1 if p>0 else-1)
-   if abs(p)==1:v+=(i//4 if p>0 else i//4-7)*6
-   if abs(p)==2:v+=(int(Y[i])*4)*(1 if p>0 else-1)
+   n+=1;v+=W[p+2][i]
  return v*s*5//4 if n<=8 else v*s
-T={};C=[0];B=24000
+T={};C=[0];B=16000;U=[0]
 def A(b,s,d,a,e):
- C[0]+=1
+ C[0]+=1;U[0]+=1
  if C[0]>B:raise Exception
  k=(tuple(b),s)
- z=None
+ z=None;t=None
  if k in T:
-  z,dd,f=T[k]
+  z,dd,f,t=T[k]
   if dd>=d:
    if f==0:return z
    if f==1 and z>=e:return z
@@ -58,7 +62,8 @@ def A(b,s,d,a,e):
   if not m:return-99999
   v=-99999
   m.sort(key=lambda x:-sum(abs(q)for j,q in x[1]))
-  o=a
+  if t in m:m.remove(t);m.insert(0,t)
+  o=a;y=None
   for x in m:
    P=x[0];p=b[P[0]];b[P[0]]=0
    for j,q in x[1]:b[j]=0
@@ -67,10 +72,10 @@ def A(b,s,d,a,e):
    b[P[-1]]=0
    for j,q in x[1]:b[j]=q
    b[P[0]]=p
-   if r>v:v=r
+   if r>v:v=r;y=x
    if v>a:a=v
    if a>=e:break
-  T[k]=(v,d,1 if v>=e else-1 if v<=o else 0)
+  T[k]=(v,d,1 if v>=e else-1 if v<=o else 0,y)
   return v
  v=-99999
  m.sort(key=lambda x:-sum(abs(q)for j,q in x[1]))
@@ -87,9 +92,15 @@ def A(b,s,d,a,e):
   if a>=e:break
  return v
 def R(b,s):
+ global B
  m=G(b,s)
  if len(m)<2:return m[0]
  z=m[0];C[0]=0
+ B=16000
+ if U[0]>2500000:B=12000
+ if U[0]>4000000:B=8000
+ if U[0]>5500000:B=5000
+ if U[0]>7000000:B=3000
  for d in range(1,14):
   try:
    w=[];a=-10**9
