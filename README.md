@@ -1,8 +1,8 @@
 # Tiny Checkers
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
-[![make.fun prize](https://img.shields.io/badge/prize-%24250-green)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
-[![make.fun rank](https://img.shields.io/badge/leaderboard-top_10-orange)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/chnasa/tiny-checkers-20261203/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/chnasa/tiny-checkers-20261203/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
 A checkers engine in at most 4,096 bytes of Python, built for the
 [make.fun Tiny Checkers bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201).
